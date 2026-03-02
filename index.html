@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Reviewer App</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- PapaParse -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+<div id="app" class="max-w-md mx-auto p-4">
+
+<!-- Welcome Page -->
+<div id="welcomePage">
+<h1 class="text-2xl font-bold text-center mb-4">📘 Smart Reviewer</h1>
+<p class="text-sm mb-4 text-center">
+Practice anytime. Upload your own exam sets.
+Passing rate: 70%.
+</p>
+
+<button onclick="showPage('examSelectPage')" 
+class="w-full bg-blue-500 text-white p-3 rounded-lg mb-2">
+Start Exam
+</button>
+
+<button onclick="showPage('infoPage')" 
+class="w-full bg-purple-500 text-white p-3 rounded-lg mb-2">
+Info Bank
+</button>
+
+<button onclick="showPage('authPage')" 
+class="w-full bg-gray-700 text-white p-3 rounded-lg">
+Login / Register
+</button>
+
+<!-- Monetization Ad Placeholder -->
+<div class="mt-6 text-center text-xs text-gray-500">
+Ad Space (Insert AdSense Script Here)
+</div>
+
+</div>
+
+<!-- Authentication Page -->
+<div id="authPage" class="hidden">
+<h2 class="text-xl font-bold mb-3">Login / Register</h2>
+
+<input id="username" placeholder="Username"
+class="w-full p-2 mb-2 border rounded">
+
+<input id="password" type="password" placeholder="Password"
+class="w-full p-2 mb-2 border rounded">
+
+<button onclick="register()" 
+class="w-full bg-green-500 text-white p-2 rounded mb-2">
+Register
+</button>
+
+<button onclick="login()" 
+class="w-full bg-blue-500 text-white p-2 rounded">
+Login
+</button>
+
+<button onclick="showPage('welcomePage')" 
+class="mt-3 text-sm text-gray-500">
+Back
+</button>
+</div>
+
+<!-- Exam Selection -->
+<div id="examSelectPage" class="hidden">
+<h2 class="text-xl font-bold mb-3">Select Question Set</h2>
+
+<input type="file" id="csvFile" accept=".csv"
+class="mb-3">
+
+<label class="flex items-center mb-2">
+<input type="checkbox" id="randomQuestions" class="mr-2">
+Randomize Questions
+</label>
+
+<label class="flex items-center mb-3">
+<input type="checkbox" id="shuffleChoices" class="mr-2">
+Shuffle Choices
+</label>
+
+<button onclick="startExam()" 
+class="w-full bg-blue-600 text-white p-3 rounded">
+Start
+</button>
+
+<button onclick="showPage('welcomePage')" 
+class="mt-3 text-sm text-gray-500">
+Back
+</button>
+</div>
+
+<!-- Exam Page -->
+<div id="examPage" class="hidden">
+<div id="progress" class="text-sm mb-2"></div>
+<h3 id="questionText" class="mb-3 font-semibold"></h3>
+<div id="choices"></div>
+
+<button onclick="nextQuestion()" 
+class="mt-4 w-full bg-blue-500 text-white p-2 rounded">
+Next
+</button>
+</div>
+
+<!-- Result Page -->
+<div id="resultPage" class="hidden text-center">
+<h2 class="text-xl font-bold mb-3">Result</h2>
+<p id="scoreText" class="mb-2"></p>
+<p id="statusText" class="mb-3"></p>
+
+<button onclick="reviewMistakes()" 
+class="bg-purple-500 text-white p-2 rounded mb-2 w-full">
+Review Mistakes
+</button>
+
+<button onclick="showPage('examSelectPage')" 
+class="bg-blue-500 text-white p-2 rounded w-full">
+Retake
+</button>
+</div>
+
+<!-- Review Page -->
+<div id="reviewPage" class="hidden">
+<h2 class="text-xl font-bold mb-3">Review Mistakes</h2>
+<div id="reviewContent"></div>
+
+<button onclick="showPage('resultPage')" 
+class="mt-4 text-sm text-gray-500">
+Back
+</button>
+</div>
+
+</div>
+
+<script src="storage.js"></script>
+<script src="auth.js"></script>
+<script src="exam.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
